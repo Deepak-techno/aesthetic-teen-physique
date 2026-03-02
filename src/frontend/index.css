@@ -1,0 +1,294 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 1rem;
+
+    /* Light mode - cream/beige palette */
+    --background: 0.974 0.008 75;
+    --foreground: 0.12 0.01 50;
+    --card: 0.98 0.005 70;
+    --card-foreground: 0.12 0.01 50;
+    --popover: 0.98 0.005 70;
+    --popover-foreground: 0.12 0.01 50;
+    --primary: 0.12 0.01 50;
+    --primary-foreground: 0.974 0.008 75;
+    --secondary: 0.94 0.015 75;
+    --secondary-foreground: 0.12 0.01 50;
+    --muted: 0.94 0.012 70;
+    --muted-foreground: 0.42 0.015 60;
+    --accent: 0.68 0.12 68;
+    --accent-foreground: 0.08 0.01 50;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.02 70;
+    --input: 0.88 0.02 70;
+    --ring: 0.68 0.12 68;
+
+    /* Gold accent (for badges, CTAs) */
+    --gold: 0.72 0.14 72;
+    --gold-light: 0.88 0.1 72;
+
+    /* Chart colors */
+    --chart-1: 0.72 0.14 72;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* Sidebar */
+    --sidebar: 0.97 0.008 75;
+    --sidebar-foreground: 0.12 0.01 50;
+    --sidebar-primary: 0.12 0.01 50;
+    --sidebar-primary-foreground: 0.974 0.008 75;
+    --sidebar-accent: 0.94 0.015 75;
+    --sidebar-accent-foreground: 0.12 0.01 50;
+    --sidebar-border: 0.88 0.02 70;
+    --sidebar-ring: 0.68 0.12 68;
+  }
+
+  .dark {
+    /* Dark mode - soft black + cream */
+    --background: 0.088 0.005 48;
+    --foreground: 0.93 0.012 75;
+    --card: 0.122 0.006 48;
+    --card-foreground: 0.93 0.012 75;
+    --popover: 0.155 0.007 48;
+    --popover-foreground: 0.93 0.012 75;
+    --primary: 0.93 0.012 75;
+    --primary-foreground: 0.12 0.01 50;
+    --secondary: 0.175 0.007 48;
+    --secondary-foreground: 0.93 0.012 75;
+    --muted: 0.175 0.007 48;
+    --muted-foreground: 0.56 0.014 62;
+    --accent: 0.72 0.14 72;
+    --accent-foreground: 0.08 0.01 50;
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.22 0.008 48;
+    --input: 0.22 0.008 48;
+    --ring: 0.72 0.14 72;
+
+    /* Gold accent */
+    --gold: 0.74 0.15 72;
+    --gold-light: 0.86 0.1 72;
+
+    /* Chart colors */
+    --chart-1: 0.72 0.14 72;
+    --chart-2: 0.696 0.17 162.48;
+    --chart-3: 0.769 0.188 70.08;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.645 0.246 16.439;
+
+    /* Sidebar */
+    --sidebar: 0.122 0.006 48;
+    --sidebar-foreground: 0.93 0.012 75;
+    --sidebar-primary: 0.72 0.14 72;
+    --sidebar-primary-foreground: 0.08 0.01 50;
+    --sidebar-accent: 0.175 0.007 48;
+    --sidebar-accent-foreground: 0.93 0.012 75;
+    --sidebar-border: 0.22 0.008 48;
+    --sidebar-ring: 0.72 0.14 72;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", "Plus Jakarta Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Persistent grain texture over entire body */
+    position: relative;
+  }
+
+  /* Global film-grain atmosphere layer */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+    mix-blend-mode: overlay;
+  }
+
+  .dark body::before {
+    opacity: 0.045;
+  }
+}
+
+@layer components {
+  .gold-glow {
+    box-shadow: 0 0 20px oklch(0.72 0.14 72 / 0.4), 0 0 40px oklch(0.72 0.14 72 / 0.2);
+  }
+
+  /* Premium card — elevated treatment with subtle top highlight & inner depth */
+  .premium-card {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    /* Soft outer shadow */
+    box-shadow:
+      0 1px 3px oklch(0 0 0 / 0.04),
+      0 8px 24px -4px oklch(0 0 0 / 0.1),
+      0 1px 0 0 oklch(1 0 0 / 0.06) inset; /* top highlight */
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dark .premium-card {
+    box-shadow:
+      0 1px 0 0 oklch(1 0 0 / 0.07) inset, /* top highlight line */
+      0 8px 32px -4px oklch(0 0 0 / 0.35),
+      0 2px 8px oklch(0 0 0 / 0.2);
+  }
+
+  .premium-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 1px 0 0 oklch(1 0 0 / 0.06) inset,
+      0 16px 40px -8px oklch(0 0 0 / 0.16),
+      0 4px 12px oklch(0 0 0 / 0.08);
+  }
+
+  .dark .premium-card:hover {
+    box-shadow:
+      0 1px 0 0 oklch(1 0 0 / 0.09) inset,
+      0 20px 48px -8px oklch(0 0 0 / 0.45),
+      0 0 0 1px oklch(0.72 0.14 72 / 0.12); /* faint gold rim on hover */
+  }
+
+  /* Keep old card-hover for compatibility */
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px oklch(0 0 0 / 0.15);
+  }
+
+  .nav-blur {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  .badge-locked {
+    filter: grayscale(1) opacity(0.4);
+  }
+
+  .badge-unlocked {
+    box-shadow: 0 0 16px oklch(0.72 0.14 72 / 0.5);
+  }
+
+  /* Section heading ambient glow — adds warmth/depth in dark mode */
+  .section-heading-glow {
+    position: relative;
+  }
+
+  .dark .section-heading-glow::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -10%;
+    width: 60%;
+    height: 120%;
+    transform: translateY(-50%);
+    background: radial-gradient(ellipse, oklch(0.72 0.14 72 / 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--border));
+  border-radius: 3px;
+}
+
+/* Water glass animation */
+.water-fill {
+  transition: height 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Streak flame pulse */
+@keyframes flame-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.flame-pulse {
+  animation: flame-pulse 2s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* Progress bar shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-bar {
+  background: linear-gradient(
+    90deg,
+    oklch(var(--accent)) 0%,
+    oklch(0.85 0.16 72) 50%,
+    oklch(var(--accent)) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Quote card — large decorative opening quote */
+.quote-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.quote-card::before {
+  content: '\201C';
+  position: absolute;
+  top: -16px;
+  left: 20px;
+  font-size: 7rem;
+  line-height: 1;
+  color: oklch(var(--gold) / 0.12);
+  font-family: "Playfair Display", Georgia, serif;
+  pointer-events: none;
+  select: none;
+}
+
+/* Ambient section divider glow */
+.section-glow-divider {
+  position: relative;
+}
+
+.dark .section-glow-divider::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, oklch(0.72 0.14 72 / 0.25), transparent);
+}
